@@ -85,6 +85,9 @@ function score(c: Candidate): number {
 }
 
 function pickBest(candidates: Candidate[]): Candidate {
+  if (candidates.length === 0) {
+    throw new Error("no joke candidates to choose from");
+  }
   let best = candidates[0];
   for (const c of candidates.slice(1)) {
     const s = score(c);
